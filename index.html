@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="NexScale — Get instant AI-powered strategic analysis for any business crisis. Revenue shocks, competitive threats, HR disruptions, and more. For educational purposes only." />
+  <title>NexScale — Business Crisis Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════ AUTH OVERLAY ═══════════════ -->
+  <div id="auth-overlay" class="auth-overlay" role="dialog" aria-modal="true" aria-label="Sign in to NexScale">
+    <div class="auth-modal">
+      <div class="auth-modal-brand">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Nex<span class="logo-accent">Scale</span></span>
+      </div>
+      <p class="auth-modal-tagline">AI-powered business crisis intelligence</p>
+
+      <div class="auth-panel">
+        <button class="btn-google" id="google-login-btn" type="button">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path
+              d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.616z"
+              fill="#4285F4" />
+            <path
+              d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"
+              fill="#34A853" />
+            <path
+              d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"
+              fill="#FBBC05" />
+            <path
+              d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
+              fill="#EA4335" />
+          </svg>
+          Sign in with Google
+        </button>
+        <div class="auth-error" id="login-error" role="alert" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#" id="nav-logo-link">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Nex<span class="logo-accent">Scale</span></span>
+      </a>
+      <div class="nav-right">
+        <span class="nav-badge" id="nav-crisis-badge" aria-live="polite"></span>
+        <button class="btn-outline-sm" id="nav-home-btn" style="display:none" aria-label="Go back to home">←
+          Home</button>
+
+        <!-- User menu (shown when logged in) -->
+        <div class="nav-user" id="nav-user-btn" style="display:none">
+          <div class="nav-user-avatar" id="nav-user-avatar">U</div>
+          <span class="nav-user-name" id="nav-user-name"></span>
+          <button class="btn-logout" id="logout-btn" aria-label="Sign out">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ VIEW: HOME ═══════════════ -->
+  <section class="view active" id="view-home" aria-label="Home — Select Crisis Type">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="badge-pulse"></span>
+          AI-Powered Strategic Intelligence
+        </div>
+        <h1 class="hero-title">
+          Simulate. Analyze.<br />
+          <span class="gradient-text">Survive Any Crisis.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Enter your business metrics and get an instant, data-driven strategic response plan — built by AI in seconds.
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat"><span class="stat-num">5</span><span class="stat-label">Crisis Types</span></div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat"><span class="stat-num">30s</span><span class="stat-label">Analysis Time</span></div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat"><span class="stat-num">90‑Day</span><span class="stat-label">Action Plans</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- History Strip (shown when user has past analyses) -->
+    <div id="history-section" class="history-section" style="display:none">
+      <div class="history-inner">
+        <div class="history-header">
+          <span class="history-title">📋 Your Recent Analyses</span>
+          <button class="history-clear-btn" id="history-clear-btn">Clear all</button>
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </div>
+    </div>
+
+    <!-- Crisis Cards -->
+    <div class="cards-section">
+      <h2 class="section-title">Select Your Crisis Type</h2>
+      <p class="section-subtitle">Choose the scenario that matches your current situation for a tailored analysis</p>
+      <div class="crisis-grid" id="crisis-grid" role="list">
+
+        <article class="crisis-card" data-type="revenue" tabindex="0" role="listitem"
+          aria-label="Revenue Shock analysis">
+          <div class="card-glow revenue-glow"></div>
+          <div class="card-icon revenue-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+            </svg>
+          </div>
+          <span class="card-number">01</span>
+          <h3 class="card-title">Revenue Shock</h3>
+          <p class="card-desc">Sudden revenue drop threatening business survival. Analyze cash runway and recovery
+            strategies.</p>
+          <div class="card-meta">
+            <span class="card-inputs">5 inputs</span>
+            <span class="card-output">90-day plan</span>
+          </div>
+          <button class="card-cta" id="cta-revenue" aria-label="Analyze Revenue Shock">Analyze Crisis →</button>
+        </article>
+
+        <article class="crisis-card" data-type="competitive" tabindex="0" role="listitem"
+          aria-label="Competitive Threat analysis">
+          <div class="card-glow competitive-glow"></div>
+          <div class="card-icon competitive-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 00-3-3.87" />
+              <path d="M16 3.13a4 4 0 010 7.75" />
+            </svg>
+          </div>
+          <span class="card-number">02</span>
+          <h3 class="card-title">Competitive Threat</h3>
+          <p class="card-desc">Market share erosion and rising competition. Build your defensive positioning strategy.
+          </p>
+          <div class="card-meta">
+            <span class="card-inputs">5 inputs</span>
+            <span class="card-output">Vulnerability score</span>
+          </div>
+          <button class="card-cta" id="cta-competitive" aria-label="Analyze Competitive Threat">Analyze Crisis
+            →</button>
+        </article>
+
+        <article class="crisis-card" data-type="hr" tabindex="0" role="listitem" aria-label="HR Disruption analysis">
+          <div class="card-glow hr-glow"></div>
+          <div class="card-icon hr-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+            </svg>
+          </div>
+          <span class="card-number">03</span>
+          <h3 class="card-title">HR Disruption</h3>
+          <p class="card-desc">High employee attrition destabilizing operations. Get retain vs hire strategies
+            instantly.</p>
+          <div class="card-meta">
+            <span class="card-inputs">5 inputs</span>
+            <span class="card-output">60-day plan</span>
+          </div>
+          <button class="card-cta" id="cta-hr" aria-label="Analyze HR Disruption">Analyze Crisis →</button>
+        </article>
+
+        <article class="crisis-card" data-type="marketing" tabindex="0" role="listitem"
+          aria-label="Marketing Failure analysis">
+          <div class="card-glow marketing-glow"></div>
+          <div class="card-icon marketing-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+          </div>
+          <span class="card-number">04</span>
+          <h3 class="card-title">Marketing Failure</h3>
+          <p class="card-desc">Campaign underperformance draining budget. Diagnose funnel weaknesses and rebuild ROI.
+          </p>
+          <div class="card-meta">
+            <span class="card-inputs">5 inputs</span>
+            <span class="card-output">Campaign blueprint</span>
+          </div>
+          <button class="card-cta" id="cta-marketing" aria-label="Analyze Marketing Failure">Analyze Crisis →</button>
+        </article>
+
+        <article class="crisis-card card-featured" data-type="multidomain" tabindex="0" role="listitem"
+          aria-label="Multi-Domain Crisis analysis">
+          <div class="card-glow multi-glow"></div>
+          <div class="card-badge-featured">Advanced Mode</div>
+          <div class="card-icon multi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </div>
+          <span class="card-number">05</span>
+          <h3 class="card-title">Multi-Domain Crisis</h3>
+          <p class="card-desc">Full organizational meltdown — finance, HR &amp; marketing collapsing simultaneously. The
+            ultimate stress test.</p>
+          <div class="card-meta">
+            <span class="card-inputs">6 inputs</span>
+            <span class="card-output">30-60-90 integrated plan</span>
+          </div>
+          <button class="card-cta" id="cta-multidomain" aria-label="Analyze Multi-Domain Crisis">Analyze Crisis
+            →</button>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Inline Form -->
+    <div id="inline-form-section" class="inline-form-section" style="display:none" aria-label="Crisis Input Form">
+      <div class="inline-form-anchor" id="form-anchor"></div>
+      <div class="form-container">
+        <div class="form-header">
+          <div class="form-type-badge" id="form-type-badge"></div>
+          <h2 class="form-title" id="form-title">Enter Your Data</h2>
+          <p class="form-subtitle" id="form-subtitle">Fill in the fields below to generate your AI analysis</p>
+        </div>
+        <form id="crisis-form" novalidate autocomplete="off">
+          <div class="form-fields" id="form-fields"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="analyze-btn">
+              <span class="btn-text">🔍 Generate AI Analysis</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="home-footer">
+      <p>NexScale — Strategic Intelligence Platform &bull; Powered by Firebase &bull; For educational purposes only.</p>
+    </footer>
+
+  </section>
+
+  <!-- ═══════════════ VIEW: RESULTS ═══════════════ -->
+  <section class="view" id="view-results" aria-label="Analysis Results" aria-hidden="true">
+    <div class="results-container" id="results-container">
+      <!-- Dynamically injected by app.js -->
+    </div>
+    <p style="text-align:center;font-size:0.8rem;opacity:0.7;margin-top:1.5rem;">
+      NexScale is for educational purposes only and does not constitute financial, legal, or investment advice.
+    </p>
+    <div class="results-actions">
+      <button class="btn-secondary" id="start-over-btn">← Start New Analysis</button>
+      <button class="btn-primary" id="print-btn">⬇ Download Educational Report</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FIREBASE CDN ═══════════════ -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+  <script src="auth.js"></script>
+
+</body>
+
+</html>
